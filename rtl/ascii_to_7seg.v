@@ -1,14 +1,14 @@
 `default_nettype none
 
 module ascii_to_7seg (
-    input  wire       i_clk,
+    input  wire       i_clk,i_mute_seg,
     input  wire [7:0] i_code,   // ASCII character
-    output reg  [6:0] ro_seg    // {g,f,e,d,c,b,a}, active-low
+    output reg  [6:0] o_seg    // {g,f,e,d,c,b,a}, active-low
 );
 
   reg [7:0] ri_code = 8'h20;
 
-  initial ro_seg = 7'b1111111;
+  reg [6:0] ro_seg = 7'b1111111;
 
   always @(posedge i_clk) begin
     ri_code <= i_code;
@@ -63,5 +63,7 @@ module ascii_to_7seg (
       default: ro_seg <= 7'b1111111;
     endcase
   end
+
+  assign o_seg = i_mute_seg ? 7'b0111111 : ro_seg;
 
 endmodule
