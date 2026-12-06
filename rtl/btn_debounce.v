@@ -3,7 +3,7 @@ module btn_debounce
 #(parameter DEBOUNCE_PERIOD_CLKS = 25000)
 (input i_clk, i_btn, output o_btn);
 
-// assuming 125MHz clock
+// assuming 25MHz clock
 localparam START = 0, 
     PRESSED = 1,
     WAIT = 2,
