@@ -7,6 +7,7 @@ output [FIFO_WIDTH-1:0] o_data, o_capacity);
 localparam FULL_INDEX = FIFO_DEPTH-1;
 
 // create ram and indexer
+  (* ram_style = "block" *)
 reg [FIFO_WIDTH-1:0] r_ram [FIFO_DEPTH-1 : 0];
 
 reg [$clog2(FIFO_DEPTH):0] r_ram_w_index = '0,r_ram_r_index = '0;
