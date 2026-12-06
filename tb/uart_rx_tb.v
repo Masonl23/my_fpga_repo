@@ -138,4 +138,4 @@ module uart_rx_tb;
 
 endmodule
 
-`default_nettype wire
+

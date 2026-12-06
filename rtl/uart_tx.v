@@ -9,6 +9,8 @@ module uart_tx (
     o_data
 );
 
+    reg ri_send = '0;
+    reg r_psend = 0;
 
   reg [7:0] r_data_out;
   reg [3:0] r_data_out_index = '0;
@@ -55,8 +57,10 @@ module uart_tx (
           if (CLK_DIV_HIT) begin
             r_data <= r_data_out[r_data_out_index];
             r_data_out_index <= r_data_out_index + 1'b1;
-            if (r_data_out_index >= NUM_DATA_BITS - 1) begin
+
+            if (r_data_out_index > NUM_DATA_BITS - 1) begin
               r_state <= STOP_BIT;
+              r_data <= 1;
             end
 
             r_clk_div_counter <= '0;
