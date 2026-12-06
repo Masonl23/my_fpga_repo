@@ -39,7 +39,7 @@ module ascii_to_7seg (
       "H":      ro_seg <= 7'b0001001;
       "h":      ro_seg <= 7'b0001011;
       "I":      ro_seg <= 7'b1111001;
-      "i":      ro_seg <= 7'b1101111;
+      "i":      ro_seg <= 7'b1111011;
       "J", "j": ro_seg <= 7'b1100001;
       "L", "l": ro_seg <= 7'b1000111;
       "N", "n": ro_seg <= 7'b0101011;
