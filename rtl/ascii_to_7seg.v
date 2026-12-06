@@ -3,7 +3,7 @@
 module ascii_to_7seg (
     input  wire       i_clk,i_mute_seg,
     input  wire [7:0] i_code,   // ASCII character
-    output reg  [6:0] o_seg    // {g,f,e,d,c,b,a}, active-low
+    output wire  [6:0] o_seg    // {g,f,e,d,c,b,a}, active-low
 );
 
   reg [7:0] ri_code = 8'h20;
